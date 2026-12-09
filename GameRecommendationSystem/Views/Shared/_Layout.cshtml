@@ -13,12 +13,8 @@
 </head>
 
 <body class="gf-body">
-
     <div class="gf-app">
-
-       
         <aside class="gf-sidebar">
-
             <a class="gf-logo" asp-controller="Home" asp-action="Index">
                 <span class="gf-logo-icon">Х</span>
                 <span>Хрумка</span>
@@ -27,31 +23,23 @@
             <div class="gf-section-title">МОЯТА БИБЛИОТЕКА</div>
 
             <nav class="gf-main-buttons">
-
-                <a class="gf-main-button"
-                   asp-controller="Favorites"
-                   asp-action="Index">
+                <a class="gf-main-button" asp-controller="Favorites" asp-action="Index">
                     <span class="gf-button-icon">♥</span>
                     <span>Любими игри</span>
                     <span class="gf-arrow">›</span>
                 </a>
 
-                <a class="gf-main-button"
-                   asp-controller="Library"
-                   asp-action="RecentlyPlayed">
+                <a class="gf-main-button" asp-controller="Library" asp-action="RecentlyPlayed">
                     <span class="gf-button-icon">◷</span>
                     <span>Скоро играни</span>
                     <span class="gf-arrow">›</span>
                 </a>
 
-                <a class="gf-main-button"
-                   asp-controller="Library"
-                   asp-action="Index">
+                <a class="gf-main-button" asp-controller="Library" asp-action="Index">
                     <span class="gf-button-icon">▦</span>
                     <span>Моята библиотека</span>
                     <span class="gf-arrow">›</span>
                 </a>
-
             </nav>
 
             <div class="gf-divider"></div>
@@ -59,75 +47,86 @@
             <div class="gf-section-title">НАВИГАЦИЯ</div>
 
             <nav class="gf-navigation">
-
-                <a class="gf-nav-link"
-                   asp-controller="Home"
-                   asp-action="Index">
+                <a class="gf-nav-link" asp-controller="Home" asp-action="Index">
                     <span class="gf-nav-icon">⌂</span>
                     <span>Начало</span>
                 </a>
 
-                <a class="gf-nav-link"
-                   asp-controller="Games"
-                   asp-action="Index">
+                <a class="gf-nav-link" asp-controller="Games" asp-action="Index">
                     <span class="gf-nav-icon">✧</span>
                     <span>Игри</span>
                 </a>
 
-                <a class="gf-nav-link"
-                   asp-controller="Genres"
-                   asp-action="Index">
+                <a class="gf-nav-link" asp-controller="Genres" asp-action="Index">
                     <span class="gf-nav-icon">◈</span>
                     <span>Жанрове</span>
                 </a>
 
-                <a class="gf-nav-link"
-                   asp-controller="Platforms"
-                   asp-action="Index">
-                    <span class="gf-nav-icon">▣</span>
-                    <span>Платформи</span>
-                </a>
-
-                <a class="gf-nav-link"
-                   asp-controller="Publishers"
-                   asp-action="Index">
+                <a class="gf-nav-link" asp-controller="Publishers" asp-action="Index">
                     <span class="gf-nav-icon">◆</span>
                     <span>Издатели</span>
                 </a>
-
             </nav>
 
             <div class="gf-sidebar-bottom">
-
                 <div class="gf-steam-card">
                     <div class="gf-steam-icon">◉</div>
 
-                    <h3>Свържи Steam</h3>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        var currentUser = await UserManager.GetUserAsync(User);
+                        var isSteamConnected = !string.IsNullOrWhiteSpace(currentUser?.SteamId);
 
-                    <p>
-                        Свържи своя акаунт и получи
-                        персонализирани препоръки.
-                    </p>
+                        if (isSteamConnected)
+                        {
+                            <h3>Steam е свързан</h3>
 
-                    <a asp-controller="Steam" asp-action="Index">
-                        Управление на Steam
-                    </a>
+                            <p>
+                                Твоят Steam профил е свързан с Хрумка.
+                                Управлявай библиотеката си и синхронизирай игрите.
+                            </p>
+
+                            <a asp-controller="Steam" asp-action="Index">
+                                Управление на Steam профил
+                            </a>
+                        }
+                        else
+                        {
+                            <h3>Свържи Steam</h3>
+
+                            <p>
+                                Свържи своя акаунт и получи
+                                персонализирани препоръки.
+                            </p>
+
+                            <a asp-controller="Steam" asp-action="Index">
+                                Свържи Steam профил
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <h3>Свържи Steam</h3>
+
+                        <p>
+                            Свържи своя акаунт и получи
+                            персонализирани препоръки.
+                        </p>
+
+                        <a asp-controller="Steam" asp-action="Index">
+                            Свържи Steam профил
+                        </a>
+                    }
                 </div>
 
                 <div class="gf-sidebar-footer">
                     ХРУМКА © @DateTime.Now.Year
                 </div>
-
             </div>
-
         </aside>
 
-        
         <div class="gf-main">
-
-           
             <header class="gf-topbar">
-
                 <form class="gf-search"
                       asp-controller="Games"
                       asp-action="Index"
@@ -143,27 +142,17 @@
                     <button type="submit">
                         Търси
                     </button>
-
                 </form>
-
-                <div class="gf-account">
-                    <partial name="_LoginPartial" />
-                </div>
-
             </header>
 
-            
             <main class="gf-content">
                 @RenderBody()
             </main>
 
-          
             <footer class="gf-footer">
                 Персонализирани препоръки за видеоигри.
             </footer>
-
         </div>
-
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -171,6 +160,5 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>

@@ -8,23 +8,11 @@
         <a asp-controller="Profile"
            asp-action="Index"
            class="gf-account-profile">
-            <span class="gf-account-avatar">
-                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
-            </span>
 
             <span class="gf-account-username">
                 @User.Identity?.Name
             </span>
         </a>
-
-        <form asp-area="Identity"
-              asp-page="/Account/Logout"
-              asp-route-returnUrl="/"
-              method="post">
-            <button type="submit" class="gf-logout-button">
-                Изход
-            </button>
-        </form>
     </div>
 }
 else
@@ -43,4 +31,3 @@ else
         </a>
     </div>
 }
-

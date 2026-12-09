@@ -114,8 +114,6 @@ public class SteamController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    
-
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Disconnect()
@@ -329,8 +327,13 @@ public class SteamController : Controller
             return FinishConnection(false, "Този Steam профил вече е свързан с друг акаунт в Хрумка.", popup);
         }
 
+        var steamProfile = await _steamService.GetPlayerProfileAsync(steamId);
+
         user.SteamId = steamId;
-        user.SteamProfileUrl = $"https://steamcommunity.com/profiles/{steamId}";
+        user.SteamProfileUrl = steamProfile?.SteamProfileUrl
+            ?? $"https://steamcommunity.com/profiles/{steamId}";
+        user.SteamDisplayName = steamProfile?.SteamDisplayName;
+        user.SteamAvatarUrl = steamProfile?.SteamAvatarUrl;
         user.SteamConnectedAt = DateTime.UtcNow;
 
         var updateResult = await _userManager.UpdateAsync(user);

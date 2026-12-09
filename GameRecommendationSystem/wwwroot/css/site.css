@@ -1765,4 +1765,206 @@ body {
             }
     }
 
+    .gf-profile-delete-avatar {
+        background: rgba(239, 68, 68, 0.12);
+        color: #ff6b6b;
+        border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .gf-profile-danger-card {
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .gf-profile-danger-label {
+        color: #ff7777;
+    }
+
+    .gf-profile-danger-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(239, 68, 68, 0.12);
+        color: #ff6b6b;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .gf-profile-delete-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 18px 0;
+        padding-left: 22px;
+        color: #c5c5d3;
+    }
+
+        .gf-profile-delete-list li::marker {
+            color: #ff7777;
+        }
+
+    .gf-profile-delete-warning {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 18px;
+        margin: 22px 0;
+        border-radius: 12px;
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        color: #ff9999;
+        font-size: 14px;
+    }
+
+        .gf-profile-delete-warning span {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+    .gf-profile-delete-confirmation {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gf-profile-delete {
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        background: #b83245;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+        .gf-profile-delete:hover:not(:disabled) {
+            background: #dc3545;
+            transform: translateY(-1px);
+        }
+
+        .gf-profile-delete:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .gf-profile-delete-confirmation .gf-profile-info-value {
+        margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+        .gf-profile-delete-confirmation .gf-profile-edit-area {
+            align-items: stretch;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .gf-profile-delete-confirmation .gf-profile-edit-buttons {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+            .gf-profile-delete-confirmation .gf-profile-edit-buttons a,
+            .gf-profile-delete-confirmation .gf-profile-edit-buttons button {
+                width: 100%;
+                text-align: center;
+            }
+    }
+
+
+    .gf-profile-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+
+
+    .gf-profile-logout-form {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .gf-profile-logout-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 22px;
+        border: 1px solid rgba(128, 80, 237, 0.35);
+        border-radius: 12px;
+        background: rgba(128, 80, 237, 0.10);
+        color: #b99aff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .gf-profile-logout-button::before {
+            content: "↪";
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .gf-profile-logout-button:hover {
+            background: #8050ed;
+            border-color: #8050ed;
+            color: #ffffff;
+            box-shadow: 0 5px 18px rgba(128, 80, 237, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .gf-profile-logout-button:active {
+            transform: translateY(0);
+        }
+
+    @media (max-width: 600px) {
+        .gf-profile-logout-form {
+            align-self: flex-end;
+        }
+    }
+    .gf-profile-logout-form {
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .gf-profile-logout-button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 9px !important;
+        padding: 11px 22px !important;
+        border: 1px solid rgba(128, 80, 237, 0.45) !important;
+        border-radius: 12px !important;
+        background: rgba(128, 80, 237, 0.12) !important;
+        color: #b99aff !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: all 0.25s ease !important;
+    }
+
+        .gf-profile-logout-button::before {
+            content: "↪";
+            font-size: 18px;
+        }
+
+        .gf-profile-logout-button:hover {
+            background: #8050ed !important;
+            border-color: #8050ed !important;
+            color: #ffffff !important;
+            box-shadow: 0 5px 18px rgba(128, 80, 237, 0.3) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        .gf-profile-logout-button:active {
+            transform: translateY(0) !important;
+        }
+
 }

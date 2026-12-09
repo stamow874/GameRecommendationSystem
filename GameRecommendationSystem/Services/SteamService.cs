@@ -19,6 +19,62 @@ public class SteamService
         _configuration = configuration;
     }
 
+    public async Task<SteamPlayerProfile?> GetPlayerProfileAsync(string steamId)
+    {
+        var apiKey = _configuration["Steam:ApiKey"];
+
+        if (string.IsNullOrWhiteSpace(apiKey))
+        {
+            throw new InvalidOperationException("Steam API ключът не е конфигуриран.");
+        }
+
+        if (string.IsNullOrWhiteSpace(steamId))
+        {
+            return null;
+        }
+
+        var url =
+            "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/" +
+            $"?key={Uri.EscapeDataString(apiKey)}" +
+            $"&steamids={Uri.EscapeDataString(steamId)}";
+
+        try
+        {
+            var result = await _httpClient.GetFromJsonAsync<SteamPlayerSummaryResult>(
+                url,
+                new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+            var player = result?.Response?.Players?.FirstOrDefault();
+
+            if (player == null)
+            {
+                return null;
+            }
+
+            return new SteamPlayerProfile
+            {
+                SteamDisplayName = player.PersonaName,
+                SteamAvatarUrl = player.AvatarFull,
+                SteamProfileUrl = player.ProfileUrl
+            };
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+        catch (TaskCanceledException)
+        {
+            return null;
+        }
+    }
+
     public async Task<List<UserSteamGame>?> GetOwnedGamesAsync(string steamId)
     {
         var apiKey = _configuration["Steam:ApiKey"];
@@ -98,6 +154,30 @@ public class SteamService
         }
     }
 
+    private sealed class SteamPlayerSummaryResult
+    {
+        [JsonPropertyName("response")]
+        public SteamPlayerSummaryResponse? Response { get; set; }
+    }
+
+    private sealed class SteamPlayerSummaryResponse
+    {
+        [JsonPropertyName("players")]
+        public List<SteamPlayerSummary>? Players { get; set; }
+    }
+
+    private sealed class SteamPlayerSummary
+    {
+        [JsonPropertyName("personaname")]
+        public string? PersonaName { get; set; }
+
+        [JsonPropertyName("avatarfull")]
+        public string? AvatarFull { get; set; }
+
+        [JsonPropertyName("profileurl")]
+        public string? ProfileUrl { get; set; }
+    }
+
     private sealed class SteamApiResult
     {
         [JsonPropertyName("response")]
@@ -133,4 +213,11 @@ public class SteamService
         [JsonPropertyName("rtime_last_played")]
         public long LastPlayed { get; set; }
     }
+}
+
+public class SteamPlayerProfile
+{
+    public string? SteamDisplayName { get; set; }
+    public string? SteamAvatarUrl { get; set; }
+    public string? SteamProfileUrl { get; set; }
 }

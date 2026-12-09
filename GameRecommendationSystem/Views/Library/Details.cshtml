@@ -1,0 +1,309 @@
+﻿@model GameRecommendationSystem.Models.SteamReviewViewModel
+
+@{
+    ViewData["Title"] = Model.GameName + " - Steam ревюта";
+}
+
+<div class="reviews-page">
+    <a asp-controller="Library" asp-action="Index" class="back-link">
+        ← Обратно към библиотеката
+    </a>
+
+    <div class="reviews-game-header">
+        <img src="@Model.ImageUrl" alt="@Model.GameName" />
+
+        <div>
+            <span class="reviews-label">STEAM РЕВЮТА</span>
+            <h1>@Model.GameName</h1>
+            <a href="https://store.steampowered.com/app/@Model.AppId/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="steam-store-link">
+                Отвори играта в Steam ↗
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="reviews-error">@Model.ErrorMessage</div>
+    }
+    else
+    {
+        <div class="reviews-summary">
+            <div class="summary-card">
+                <span>Общо ревюта</span>
+                <strong>@Model.TotalReviews.ToString("N0")</strong>
+            </div>
+
+            <div class="summary-card positive">
+                <span>Положителни</span>
+                <strong>@Model.TotalPositive.ToString("N0")</strong>
+            </div>
+
+            <div class="summary-card negative">
+                <span>Отрицателни</span>
+                <strong>@Model.TotalNegative.ToString("N0")</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Обща оценка</span>
+                <strong>@(Model.ReviewScoreDescription ?? "Няма информация")</strong>
+            </div>
+        </div>
+
+        <div class="reviews-heading">
+            <div>
+                <h2>Потребителски ревюта</h2>
+                <p>Мнения на потребители от Steam.</p>
+            </div>
+            <span class="reviews-count">@Model.Reviews.Count ревюта</span>
+        </div>
+
+        @if (Model.Reviews.Count > 0)
+        {
+            <div class="reviews-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-card">
+                        <div class="review-top">
+                            <span class="review-rating @(review.VotedUp ? "positive-rating" : "negative-rating")">
+                                @(review.VotedUp ? "👍 Препоръчва играта" : "👎 Не препоръчва играта")
+                            </span>
+
+                            <span class="review-date">
+                                @review.DateCreated.ToString("dd.MM.yyyy")
+                            </span>
+                        </div>
+
+                        <div class="review-text">@review.Review</div>
+
+                        <div class="review-footer">
+                            <span>Изиграно общо: @(review.PlaytimeForever / 60) ч.</span>
+                            <span>При публикуване: @(review.PlaytimeAtReview / 60) ч.</span>
+                            <span>👍 @review.VotesUp полезни гласа</span>
+                            <span>Език: @review.Language</span>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="reviews-empty">
+                <h2>Няма намерени ревюта</h2>
+                <p>Steam не връща публични ревюта за тази игра.</p>
+            </div>
+        }
+    }
+</div>
+
+<style>
+    .reviews-page {
+        padding: 35px;
+        color: #fff;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 25px;
+        color: #a78bfa;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .reviews-game-header {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        padding: 22px;
+        margin-bottom: 25px;
+        background: #171827;
+        border-radius: 14px;
+    }
+
+        .reviews-game-header img {
+            width: 230px;
+            max-width: 40%;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+    .reviews-label {
+        color: #a78bfa;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .reviews-game-header h1 {
+        margin: 8px 0 15px;
+        font-size: 28px;
+    }
+
+    .steam-store-link {
+        color: #66c0f4;
+        text-decoration: none;
+    }
+
+    .reviews-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .summary-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        background: #202235;
+        border-radius: 12px;
+    }
+
+        .summary-card span {
+            color: #a5a6b5;
+            font-size: 13px;
+        }
+
+        .summary-card strong {
+            color: #fff;
+            font-size: 21px;
+        }
+
+        .summary-card.positive strong {
+            color: #69d69a;
+        }
+
+        .summary-card.negative strong {
+            color: #ff7888;
+        }
+
+    .reviews-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+        .reviews-heading h2 {
+            margin: 0 0 7px;
+        }
+
+        .reviews-heading p {
+            color: #a5a6b5;
+            font-size: 13px;
+        }
+
+    .reviews-count {
+        color: #a78bfa;
+    }
+
+    .reviews-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .review-card {
+        padding: 20px;
+        background: #171827;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 12px;
+    }
+
+    .review-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 17px;
+    }
+
+    .review-rating {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .positive-rating {
+        color: #69d69a;
+    }
+
+    .negative-rating {
+        color: #ff7888;
+    }
+
+    .review-date {
+        color: #a5a6b5;
+        font-size: 12px;
+    }
+
+    .review-text {
+        color: #e5e5ee;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .review-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255,255,255,.08);
+        color: #a5a6b5;
+        font-size: 12px;
+    }
+
+    .reviews-empty,
+    .reviews-error {
+        padding: 35px;
+        text-align: center;
+        background: #171827;
+        border-radius: 12px;
+    }
+
+    .reviews-error {
+        color: #ff9ca6;
+    }
+
+    .reviews-empty p {
+        color: #a5a6b5;
+    }
+
+    @@media (max-width: 850px) {
+        .reviews-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .reviews-page {
+            padding: 20px;
+        }
+
+        .reviews-game-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .reviews-game-header img {
+                width: 100%;
+                max-width: 100%;
+            }
+
+        .reviews-summary {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .reviews-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .review-top {
+            flex-direction: column;
+        }
+    }
+</style>

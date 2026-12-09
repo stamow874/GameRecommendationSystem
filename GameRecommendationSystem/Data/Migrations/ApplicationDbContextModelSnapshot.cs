@@ -417,6 +417,32 @@ namespace GameRecommendationSystem.Data.Migrations
                     b.ToTable("UserPreferredPlatforms");
                 });
 
+            modelBuilder.Entity("GameRecommendationSystem.Models.UserSteamFavorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("AppId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "AppId")
+                        .IsUnique();
+
+                    b.ToTable("UserSteamFavorites");
+                });
+
             modelBuilder.Entity("GameRecommendationSystem.Models.UserSteamGame", b =>
                 {
                     b.Property<int>("Id")
@@ -740,6 +766,15 @@ namespace GameRecommendationSystem.Data.Migrations
                     b.Navigation("Platform");
 
                     b.Navigation("UserPreference");
+                });
+
+            modelBuilder.Entity("GameRecommendationSystem.Models.UserSteamFavorite", b =>
+                {
+                    b.HasOne("GameRecommendationSystem.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("GameRecommendationSystem.Models.UserSteamGame", b =>

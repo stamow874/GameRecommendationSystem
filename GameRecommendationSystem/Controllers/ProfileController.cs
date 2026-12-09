@@ -148,18 +148,31 @@ public class ProfileController : Controller
             return Challenge();
         }
 
-        return View();
+        return View(user);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed()
+    public async Task<IActionResult> DeleteConfirmed(string confirmationUserName)
     {
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
         {
             return Challenge();
+        }
+
+        if (string.IsNullOrWhiteSpace(confirmationUserName) ||
+            !string.Equals(
+                confirmationUserName.Trim(),
+                user.UserName,
+                StringComparison.Ordinal))
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Въведеното потребителско име не съвпада. Акаунтът не беше изтрит.");
+
+            return View("Delete", user);
         }
 
         await using var transaction =

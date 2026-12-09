@@ -1,4 +1,4 @@
-﻿@model List<GameRecommendationSystem.Models.UserSteamGame>
+﻿@model GameRecommendationSystem.Models.LibraryViewModel
 
 @{
     ViewData["Title"] = "Моята библиотека";
@@ -13,74 +13,97 @@
         </div>
 
         <div class="library-count">
-            <span>@Model.Count</span>
+            <span>@Model.Games.Count</span>
             <small>игри</small>
         </div>
     </div>
 
-    @if (Model.Count > 0)
+    @if (Model.Games.Count > 0)
     {
         <div class="library-summary">
             <div>
                 <span>Общо игри</span>
-                <strong>@Model.Count</strong>
+                <strong>@Model.Games.Count</strong>
             </div>
+
             <div>
                 <span>Общо изиграно време</span>
-                <strong>@(Model.Sum(x => x.PlaytimeForeverMinutes) / 60) часа</strong>
+                <strong>@(Model.Games.Sum(x => x.PlaytimeForeverMinutes) / 60) часа</strong>
             </div>
         </div>
 
+        @Html.AntiForgeryToken()
+
         <div class="library-grid">
-            @foreach (var game in Model)
+            @foreach (var game in Model.Games)
             {
+                var isFavorite = Model.FavoriteAppIds.Contains(game.AppId);
+
                 <div class="library-game-card">
-                    <div class="game-image">
-                        @if (!string.IsNullOrWhiteSpace(game.IconUrl))
-                        {
-                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/@game.AppId/header.jpg"
-                                 alt="@game.Name"
-                                 onerror="this.onerror=null;this.src='@game.IconUrl';" />
-                        }
-                        else
-                        {
-                            <div class="game-placeholder">🎮</div>
-                        }
-                    </div>
+                    <button type="button"
+                            class="favorite-toggle @(isFavorite ? "is-favorite" : "")"
+                            data-app-id="@game.AppId"
+                            aria-label="@(isFavorite ? "Премахни от любими" : "Добави в любими")"
+                            aria-pressed="@isFavorite">
+                        ★
+                    </button>
 
-                    <div class="game-information">
-                        <h3>@game.Name</h3>
+                    <a asp-controller="Library"
+                       asp-action="Details"
+                       asp-route-id="@game.AppId"
+                       class="game-card-link">
 
-                        <div class="game-playtime">
-                            <span>Изиграно време</span>
-                            <strong>
-                                @(game.PlaytimeForeverMinutes / 60) ч.
-                                @(game.PlaytimeForeverMinutes % 60) мин.
-                            </strong>
+                        <div class="game-image">
+                            @if (!string.IsNullOrWhiteSpace(game.IconUrl))
+                            {
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/@game.AppId/header.jpg"
+                                     alt="@game.Name"
+                                     onerror="this.onerror=null;this.src='@game.IconUrl';" />
+                            }
+                            else
+                            {
+                                <div class="game-placeholder">🎮</div>
+                            }
                         </div>
 
-                        @if (game.PlaytimeTwoWeeksMinutes.HasValue)
-                        {
-                            <div class="game-recent-playtime">
-                                Последните 2 седмици:
-                                <strong>@(game.PlaytimeTwoWeeksMinutes.Value / 60) ч.</strong>
-                            </div>
-                        }
+                        <div class="game-information">
+                            <h3>@game.Name</h3>
 
-                        @if (game.LastPlayedAt.HasValue)
-                        {
-                            <div class="game-last-played">
-                                Последно играна:
-                                @game.LastPlayedAt.Value.ToLocalTime().ToString("dd.MM.yyyy")
+                            <div class="game-playtime">
+                                <span>Изиграно време</span>
+                                <strong>
+                                    @(game.PlaytimeForeverMinutes / 60) ч.
+                                    @(game.PlaytimeForeverMinutes % 60) мин.
+                                </strong>
                             </div>
-                        }
-                        else
-                        {
-                            <div class="game-last-played">
-                                Все още няма записана игра
+
+                            @if (game.PlaytimeTwoWeeksMinutes.HasValue)
+                            {
+                                <div class="game-recent-playtime">
+                                    Последните 2 седмици:
+                                    <strong>@(game.PlaytimeTwoWeeksMinutes.Value / 60) ч.</strong>
+                                </div>
+                            }
+
+                            @if (game.LastPlayedAt.HasValue)
+                            {
+                                <div class="game-last-played">
+                                    Последно играна:
+                                    @game.LastPlayedAt.Value.ToLocalTime().ToString("dd.MM.yyyy")
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="game-last-played">
+                                    Все още няма записана игра
+                                </div>
+                            }
+
+                            <div class="game-reviews-link">
+                                Виж Steam ревютата →
                             </div>
-                        }
-                    </div>
+                        </div>
+                    </a>
                 </div>
             }
         </div>
@@ -184,7 +207,10 @@
     }
 
     .library-game-card {
+        position: relative;
+        display: block;
         overflow: hidden;
+        color: inherit;
         background: #171827;
         border: 1px solid rgba(255,255,255,.08);
         border-radius: 13px;
@@ -194,6 +220,55 @@
         .library-game-card:hover {
             transform: translateY(-4px);
             border-color: rgba(167,139,250,.5);
+        }
+
+    .game-card-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .game-card-link:hover {
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .favorite-toggle {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 50%;
+        background: rgba(13,14,22,.85);
+        color: #a5a6b5;
+        font-size: 23px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .2s, color .2s, background .2s, transform .2s;
+    }
+
+        .library-game-card:hover .favorite-toggle,
+        .favorite-toggle.is-favorite {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .favorite-toggle:hover {
+            transform: scale(1.12);
+            color: #facc15;
+        }
+
+        .favorite-toggle.is-favorite {
+            color: #facc15;
+            opacity: 1;
+            visibility: visible;
         }
 
     .game-image {
@@ -250,6 +325,15 @@
     .game-recent-playtime,
     .game-last-played {
         margin-top: 10px;
+    }
+
+    .game-reviews-link {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,.07);
+        color: #a78bfa;
+        font-size: 13px;
+        font-weight: 600;
     }
 
     .library-empty {
@@ -312,4 +396,59 @@
             grid-template-columns: 1fr;
         }
     }
+
+    @@media (hover: none) {
+        .favorite-toggle {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
 </style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+        const buttons = document.querySelectorAll(".favorite-toggle");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", async function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const appId = this.dataset.appId;
+
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('@Url.Action("Toggle", "Favorites")', {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: new URLSearchParams({
+                            appId: appId,
+                            __RequestVerificationToken: token
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Неуспешна заявка");
+                    }
+
+                    const result = await response.json();
+
+                    this.classList.toggle("is-favorite", result.isFavorite);
+                    this.setAttribute("aria-pressed", result.isFavorite);
+                    this.setAttribute(
+                        "aria-label",
+                        result.isFavorite ? "Премахни от любими" : "Добави в любими"
+                    );
+                } catch {
+                    alert("Възникна грешка при промяната на любимите игри. Опитай отново.");
+                } finally {
+                    this.disabled = false;
+                }
+            });
+        });
+    });
+</script>

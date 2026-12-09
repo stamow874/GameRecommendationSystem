@@ -14,15 +14,36 @@
     </a>
 
     <header class="gf-profile-heading">
-        <div class="gf-profile-avatar">
-            @(string.IsNullOrWhiteSpace(Model.UserName) ? "Х" : Model.UserName.Substring(0, 1).ToUpper())
-        </div>
 
-        <div>
+        @if (!string.IsNullOrWhiteSpace(Model.SteamAvatarUrl))
+        {
+            <img src="@Model.SteamAvatarUrl"
+                 alt="Steam профилна снимка"
+                 class="gf-profile-steam-avatar" />
+        }
+        else
+        {
+            <div class="gf-profile-steam-avatar gf-profile-steam-avatar-empty">
+                👤
+            </div>
+        }
+
+        <div class="gf-profile-heading-info">
             <span class="gf-profile-eyebrow">ТВОЯТ АКАУНТ</span>
             <h1>Моят профил</h1>
             <p>Управлявай личната си информация и настройките на своя акаунт.</p>
         </div>
+
+        <form asp-area="Identity"
+              asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+              method="post"
+              class="gf-profile-logout-form">
+
+            <button type="submit" class="gf-profile-logout-button">
+                Излез
+            </button>
+        </form>
     </header>
 
     @if (TempData["ProfileMessage"] != null)
@@ -42,7 +63,6 @@
     }
 
     <div class="gf-profile-content">
-
         <main class="gf-profile-details">
 
             <section class="gf-profile-card">

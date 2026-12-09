@@ -449,9 +449,7 @@
                 font-family: inherit;
             }
 
-        /* =================================
-                   МОБИЛНА ВЕРСИЯ
-                   ================================= */
+        
 
         @@media (max-width: 650px) {
             .gf-profile-standalone {
@@ -502,7 +500,93 @@
             .gf-profile-footer {
                 flex-direction: column;
             }
+
+            .gf-profile-steam-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 2px solid rgba(128, 80, 237, 0.65);
+    box-shadow: 0 8px 25px rgba(128, 80, 237, 0.2);
+}
+
+.gf-profile-steam-avatar-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #29223e;
+    color: #b99aff;
+    font-size: 30px;
+}
+
+.gf-profile-heading-info {
+    flex: 1;
+    min-width: 0;
+}
+@@media (max-width: 650px) {
+    .gf-profile-steam-avatar {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        border-radius: 15px;
+    }
+}
         }
+
+        .gf-profile-heading {
+    justify-content: space-between;
+}
+
+.gf-profile-logout-form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.gf-profile-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid rgba(128, 80, 237, 0.5);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8050ed, #6036c4);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(128, 80, 237, 0.2);
+    transition: all 0.25s ease;
+}
+
+.gf-profile-logout-button::before {
+    content: "↪";
+    font-size: 18px;
+}
+
+.gf-profile-logout-button:hover {
+    background: linear-gradient(135deg, #956df3, #7549dc);
+    border-color: #a98aff;
+    box-shadow: 0 7px 22px rgba(128, 80, 237, 0.35);
+    transform: translateY(-2px);
+}
+
+.gf-profile-logout-button:active {
+    transform: translateY(0);
+}
+
+@@media (max-width: 650px) {
+    .gf-profile-heading {
+        flex-wrap: wrap;
+    }
+
+    .gf-profile-logout-form {
+        margin-left: auto;
+    }
+}
     </style>
 </head>
 

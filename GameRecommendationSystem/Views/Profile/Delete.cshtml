@@ -1,62 +1,160 @@
-﻿@{
+﻿@model GameRecommendationSystem.Data.ApplicationUser
+
+@{
     ViewData["Title"] = "Изтриване на акаунт";
+    Layout = "~/Views/Shared/_ProfileLayout.cshtml";
 }
 
-<div class="profile-page">
+<div class="gf-profile-shell">
 
-    <div class="profile-header">
-        <div class="profile-avatar profile-delete-avatar">
+    <a asp-controller="Profile"
+       asp-action="Index"
+       class="gf-profile-back">
+        <span>←</span>
+        Назад към профила
+    </a>
+
+    <header class="gf-profile-heading">
+        <div class="gf-profile-avatar gf-profile-delete-avatar">
             !
         </div>
 
         <div>
+            <span class="gf-profile-eyebrow">ЗОНА С ПОВИШЕНО ВНИМАНИЕ</span>
             <h1>Изтриване на акаунт</h1>
-            <p>Потвърди дали наистина искаш да изтриеш профила си.</p>
+            <p>Потвърди самоличността си, преди да изтриеш своя профил в Хрумка.</p>
         </div>
+    </header>
+
+    <div class="gf-profile-content">
+        <main class="gf-profile-details">
+
+            <section class="gf-profile-card gf-profile-danger-card">
+
+                <div class="gf-profile-card-heading">
+                    <div>
+                        <span class="gf-profile-section-label gf-profile-danger-label">ПОТВЪРЖДЕНИЕ</span>
+                        <h2>Сигурен ли си, че искаш да продължиш?</h2>
+                        <p>Това действие е необратимо и не може да бъде отменено.</p>
+                    </div>
+
+                    <span class="gf-profile-danger-icon">!</span>
+                </div>
+
+                <div class="gf-profile-danger-description">
+                    <p>При изтриване на акаунта ще бъдат премахнати:</p>
+
+                    <ul class="gf-profile-delete-list">
+                        <li>Твоят потребителски акаунт.</li>
+                        <li>Любимите ти игри.</li>
+                        <li>Твоите ревюта и оценки.</li>
+                        <li>Историята на препоръките ти.</li>
+                        <li>Твоите потребителски предпочитания.</li>
+                    </ul>
+                </div>
+
+                <div class="gf-profile-delete-warning">
+                    <span>!</span>
+                    След потвърждение няма да можеш да възстановиш акаунта си.
+                </div>
+
+                <div class="gf-profile-delete-confirmation">
+
+                    <div class="gf-profile-field">
+                        <label for="confirmationUserName">
+                            Потвърди потребителското си име
+                        </label>
+
+                        <div class="gf-profile-info-value">
+                            <strong>@Model.UserName</strong>
+                            <span class="gf-profile-status">Твоят профил</span>
+                        </div>
+
+                        <span class="gf-profile-help">
+                            Въведи точното потребителско име в полето по-долу.
+                        </span>
+                    </div>
+
+                    <form asp-controller="Profile"
+                          asp-action="DeleteConfirmed"
+                          method="post"
+                          id="delete-account-form">
+
+                        <div class="gf-profile-field gf-profile-field-spaced">
+                            <input type="text"
+                                   id="confirmationUserName"
+                                   name="confirmationUserName"
+                                   class="gf-profile-input"
+                                   placeholder="Въведи потребителското си име"
+                                   autocomplete="off"
+                                   required />
+
+                            <span asp-validation-summary="All"
+                                  class="gf-profile-validation-error">
+                            </span>
+                        </div>
+
+                        <div class="gf-profile-edit-area">
+                            <div>
+                                <strong>Окончателно изтриване</strong>
+                                <span>Провери въведеното име преди да продължиш.</span>
+                            </div>
+
+                            <div class="gf-profile-edit-buttons">
+
+                                <a asp-controller="Profile"
+                                   asp-action="Index"
+                                   class="gf-profile-cancel">
+                                    Отказ
+                                </a>
+
+                                <button type="submit"
+                                        class="gf-profile-delete"
+                                        id="confirm-delete-button"
+                                        disabled>
+                                    Изтрий акаунта
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
     </div>
 
-    <div class="profile-card profile-danger-card">
-
-        <h2>Сигурен ли си, че искаш да продължиш?</h2>
-
-        <p>
-            Това действие е необратимо. След изтриването:
-        </p>
-
-        <ul class="profile-delete-list">
-            <li>Твоят потребителски акаунт ще бъде изтрит.</li>
-            <li>Твоите любими игри ще бъдат премахнати.</li>
-            <li>Твоите ревюта и оценки ще бъдат изтрити.</li>
-            <li>Историята на препоръките ти ще бъде изтрита.</li>
-            <li>Твоите потребителски предпочитания ще бъдат премахнати.</li>
-        </ul>
-
-        <div class="profile-delete-warning">
-            След потвърждение няма да можеш да възстановиш акаунта си.
-        </div>
-
-        <div class="profile-actions">
-
-            <form asp-controller="Profile"
-                  asp-action="DeleteConfirmed"
-                  method="post">
-
-                <button type="submit"
-                        class="profile-delete-button">
-                    Да, изтрий акаунта ми
-                </button>
-
-            </form>
-
-            <a asp-controller="Profile"
-               asp-action="Index"
-               class="profile-cancel-button">
-                Отказ
-            </a>
-
-        </div>
-
-    </div>
+    <footer class="gf-profile-footer">
+        <span>ХРУМКА</span>
+        <span>Твоят свят от игри.</span>
+    </footer>
 
 </div>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.getElementById("confirmationUserName");
+        const button = document.getElementById("confirm-delete-button");
+        const form = document.getElementById("delete-account-form");
+
+        const expectedUserName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.UserName ?? ""));
+
+        function validateUserName() {
+            const enteredUserName = input.value.trim();
+            button.disabled = enteredUserName !== expectedUserName;
+        }
+
+        input.addEventListener("input", validateUserName);
+
+        form.addEventListener("submit", function(event) {
+            if (input.value.trim() !== expectedUserName) {
+                event.preventDefault();
+                button.disabled = true;
+            }
+        });
+
+        validateUserName();
+    });
+</script>
