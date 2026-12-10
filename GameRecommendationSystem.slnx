@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="GameRecommendationSystem/GameRecommendationSystem.csproj" />
+  <Project Path="Hrumka.DesktopTracker/Hrumka.DesktopTracker.csproj" Id="36f33bba-d3da-46f1-b25b-d9b1e0ce34d9" />
 </Solution>
