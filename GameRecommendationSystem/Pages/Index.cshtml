@@ -1,10 +1,548 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "My Gaming Space";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="gaming-space">
+    <section class="gaming-welcome">
+        <div class="gaming-welcome-content">
+            <div class="gaming-eyebrow">ТВОЕТО ЛИЧНО ГЕЙМИНГ ПРОСТРАНСТВО</div>
+            <h1>My Gaming Space</h1>
+            <p>Твоето място за игри, постижения и нови приключения.</p>
+            
+        </div>
+        <div class="gaming-welcome-logo">
+            <img src="/images/hrumka-logo.png" alt="Хрумка" />
+        </div>
+    </section>
+
+    <section class="gaming-section">
+        <div class="gaming-section-heading">
+            <div>
+                <div class="gaming-section-label">ТВОЕТО РАЗВИТИЕ</div>
+                <h2>Gaming Level</h2>
+                <p>Развивай се с всяка игрова сесия.</p>
+            </div>
+            <span class="gaming-section-icon">✦</span>
+        </div>
+
+        <div class="gaming-level-card">
+            <div class="gaming-level-main">
+                <div class="gaming-level-badge">01</div>
+                <div>
+                    <div class="gaming-level-caption">ТЕКУЩО НИВО</div>
+                    <div class="gaming-level-name">Начинаещ геймър</div>
+                    <div class="gaming-level-description">Твоето приключение тепърва започва!</div>
+                </div>
+            </div>
+            <div class="gaming-xp-area">
+                <div class="gaming-xp-heading">
+                    <span>Прогрес към следващото ниво</span>
+                    <strong>0 / 500 XP</strong>
+                </div>
+                <div class="gaming-xp-track">
+                    <div class="gaming-xp-progress"></div>
+                </div>
+                <div class="gaming-xp-footer">Още 500 XP до Level 2</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gaming-stats-grid">
+        <div class="gaming-stat-card">
+            <div class="gaming-stat-top">
+                <span class="gaming-stat-icon streak-icon">♨</span>
+                <span class="gaming-stat-tag">АКТИВНОСТ</span>
+            </div>
+            <div class="gaming-stat-title">Gaming Streak</div>
+            <div class="gaming-stat-value">0 <span>дни</span></div>
+            <div class="gaming-stat-description">Последователни дни на игра</div>
+        </div>
+
+        <div class="gaming-stat-card">
+            <div class="gaming-stat-top">
+                <span class="gaming-stat-icon activity-icon">▦</span>
+                <span class="gaming-stat-tag">ПОСЛЕДНИ 7 ДНИ</span>
+            </div>
+            <div class="gaming-stat-title">Gaming Activity</div>
+            <div class="gaming-stat-value">0 <span>дни</span></div>
+            <div class="gaming-stat-description">Дни с регистрирана игрова активност</div>
+        </div>
+    </section>
+
+    <section class="gaming-section">
+        <div class="gaming-section-heading">
+            <div>
+                <div class="gaming-section-label">ТВОЯТА ИСТОРИЯ</div>
+                <h2>Gaming Activity</h2>
+                <p>Проследявай игровата си активност през годината.</p>
+            </div>
+            <span class="gaming-section-icon">▦</span>
+        </div>
+
+        <div class="gaming-activity-card">
+            <div class="gaming-activity-header">
+                <div>
+                    <h3>Твоята игрова активност</h3>
+                    <p>Календар на игровите сесии</p>
+                </div>
+                <span class="gaming-activity-legend">По-активен ден <span>▪ ▪ ▪ ▪</span></span>
+            </div>
+            <div class="gaming-activity-empty">
+                <span>◷</span>
+                <strong>Тук ще се появява твоята активност</strong>
+                <p>Когато изградим системата за проследяване на игровите сесии, ще виждаш историята си тук.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gaming-section">
+        <div class="gaming-section-heading">
+            <div>
+                <div class="gaming-section-label">СЛЕДВАЩОТО ПРИКЛЮЧЕНИЕ</div>
+                <h2>Игрови планове</h2>
+                <p>Игри, които искаш да започнеш в бъдеще.</p>
+            </div>
+            <span class="gaming-section-icon">◈</span>
+        </div>
+
+        <div class="gaming-plans-card">
+            <div class="gaming-plans-empty-icon">＋</div>
+            <h3>Твоето следващо приключение те очаква</h3>
+            <p>Добави игри от библиотеката си, които искаш да играеш по-късно.</p>
+            <a asp-controller="Library" asp-action="Index" class="gaming-secondary-button">
+                Разгледай игрите
+            </a>
+        </div>
+    </section>
 </div>
+
+<style>
+    .gaming-space {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        padding-bottom: 35px;
+    }
+
+    .gaming-welcome {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 255px;
+        padding: 38px 45px;
+        overflow: hidden;
+        border: 1px solid rgba(128, 80, 237, 0.25);
+        border-radius: 22px;
+        background: radial-gradient(circle at 85% 50%, rgba(128, 80, 237, 0.24), transparent 35%), linear-gradient(120deg, #191a2b, #21183a);
+    }
+
+    .gaming-welcome-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .gaming-eyebrow, .gaming-section-label {
+        color: #a78bfa;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .gaming-welcome h1 {
+        margin: 13px 0 8px;
+        color: #fff;
+        font-size: clamp(27px, 4vw, 39px);
+        font-weight: 800;
+    }
+
+    .gaming-welcome p {
+        margin-bottom: 23px;
+        color: #aaa9bd;
+        font-size: 14px;
+    }
+
+    .gaming-welcome-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .gaming-primary-button, .gaming-secondary-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 43px;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .gaming-primary-button {
+        color: #fff;
+        background: #8050ed;
+    }
+
+    .gaming-primary-button:hover {
+        color: #fff;
+        background: #946cf5;
+        transform: translateY(-2px);
+    }
+
+    .gaming-secondary-button {
+        color: #d7c8ff;
+        border: 1px solid rgba(167, 139, 250, .3);
+        background: rgba(128, 80, 237, .09);
+    }
+
+    .gaming-secondary-button:hover {
+        color: #fff;
+        background: rgba(128, 80, 237, .2);
+    }
+
+    .gaming-welcome-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 185px;
+        height: 185px;
+        margin-right: 35px;
+        border-radius: 50%;
+        background: rgba(128, 80, 237, .12);
+        box-shadow: 0 0 65px rgba(128, 80, 237, .13);
+    }
+
+    .gaming-welcome-logo img {
+        width: 145px;
+        height: 145px;
+        object-fit: contain;
+    }
+
+    .gaming-section {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .gaming-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .gaming-section-heading h2 {
+        margin: 5px 0;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .gaming-section-heading p {
+        margin: 0;
+        color: #89899f;
+        font-size: 12px;
+    }
+
+    .gaming-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+        color: #b59aff;
+        background: rgba(128, 80, 237, .13);
+        font-size: 20px;
+    }
+
+    .gaming-level-card, .gaming-stat-card, .gaming-activity-card, .gaming-plans-card {
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 17px;
+        background: #191a28;
+    }
+
+    .gaming-level-card {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .gaming-level-main {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .gaming-level-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 75px;
+        height: 75px;
+        border: 2px solid #9a72f5;
+        border-radius: 19px;
+        color: #fff;
+        background: linear-gradient(145deg, #8050ed, #43258b);
+        box-shadow: 0 5px 25px rgba(128, 80, 237, .25);
+        font-size: 27px;
+        font-weight: 900;
+    }
+
+    .gaming-level-caption, .gaming-stat-tag {
+        color: #a18acb;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .gaming-level-name {
+        margin: 5px 0;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .gaming-level-description, .gaming-xp-footer {
+        color: #89899f;
+        font-size: 11px;
+    }
+
+    .gaming-xp-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: #aaa9bd;
+        font-size: 11px;
+    }
+
+    .gaming-xp-heading strong {
+        color: #b99bff;
+    }
+
+    .gaming-xp-track {
+        height: 9px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #30283f;
+    }
+
+    .gaming-xp-progress {
+        width: 0%;
+        height: 100%;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #8050ed, #b18aff);
+    }
+
+    .gaming-xp-footer {
+        margin-top: 9px;
+        text-align: right;
+    }
+
+    .gaming-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .gaming-stat-card {
+        padding: 21px;
+    }
+
+    .gaming-stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .gaming-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 20px;
+    }
+
+    .streak-icon {
+        color: #ff9a76;
+        background: rgba(255, 125, 87, .12);
+    }
+
+    .activity-icon {
+        color: #a78bfa;
+        background: rgba(128, 80, 237, .15);
+    }
+
+    .gaming-stat-title {
+        margin-top: 17px;
+        color: #aaa9bd;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .gaming-stat-value {
+        margin-top: 5px;
+        color: #fff;
+        font-size: 30px;
+        font-weight: 900;
+    }
+
+    .gaming-stat-value span {
+        color: #a6a4b8;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .gaming-stat-description {
+        margin-top: 4px;
+        color: #85849a;
+        font-size: 11px;
+    }
+
+    .gaming-activity-card {
+        padding: 23px;
+    }
+
+    .gaming-activity-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .gaming-activity-header h3, .gaming-plans-card h3 {
+        margin: 0;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .gaming-activity-header p {
+        margin: 5px 0 0;
+        color: #85849a;
+        font-size: 11px;
+    }
+
+    .gaming-activity-legend {
+        color: #85849a;
+        font-size: 10px;
+    }
+
+    .gaming-activity-legend span {
+        color: #a78bfa;
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .gaming-activity-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 145px;
+        margin-top: 18px;
+        border: 1px dashed rgba(167, 139, 250, .2);
+        border-radius: 12px;
+        background: rgba(128, 80, 237, .035);
+        text-align: center;
+        padding: 20px;
+    }
+
+    .gaming-activity-empty > span {
+        color: #a78bfa;
+        font-size: 25px;
+    }
+
+    .gaming-activity-empty strong {
+        margin-top: 9px;
+        color: #d9d4e8;
+        font-size: 12px;
+    }
+
+    .gaming-activity-empty p {
+        max-width: 390px;
+        margin: 7px 0 0;
+        color: #85849a;
+        font-size: 11px;
+    }
+
+    .gaming-plans-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 32px 20px;
+        text-align: center;
+    }
+
+    .gaming-plans-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 15px;
+        border: 1px solid rgba(167, 139, 250, .25);
+        border-radius: 14px;
+        color: #b99bff;
+        background: rgba(128, 80, 237, .12);
+        font-size: 25px;
+    }
+
+    .gaming-plans-card p {
+        max-width: 400px;
+        margin: 8px 0 17px;
+        color: #85849a;
+        font-size: 11px;
+    }
+
+    @@media (max-width: 800px) {
+        .gaming-welcome {
+            padding: 28px;
+        }
+
+        .gaming-welcome-logo {
+            width: 125px;
+            height: 125px;
+            margin-right: 0;
+        }
+
+        .gaming-welcome-logo img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .gaming-level-card {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 560px) {
+        .gaming-welcome {
+            padding: 24px 20px;
+        }
+
+        .gaming-welcome-logo {
+            display: none;
+        }
+
+        .gaming-stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .gaming-activity-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
