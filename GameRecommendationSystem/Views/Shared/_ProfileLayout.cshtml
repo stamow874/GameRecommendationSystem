@@ -151,7 +151,7 @@
             justify-content: center;
             border-radius: 13px;
             background: #29223e;
-            font-size: 20px;
+            font-size: 23px;
         }
 
         .gf-profile-field {
@@ -587,11 +587,39 @@
         margin-left: auto;
     }
 }
+        .gf-profile-home-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: fit-content;
+            margin: 0 auto 35px;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+            .gf-profile-home-logo img {
+                width: 68px;
+                height: 68px;
+                object-fit: contain;
+                border-radius: 14px;
+            }
+
+            .gf-profile-home-logo:hover {
+                color: #b99cff;
+            }
     </style>
 </head>
 
 <body class="gf-profile-standalone-body">
     <main class="gf-profile-standalone">
+        <a asp-controller="Home" asp-action="Index" class="gf-profile-home-logo">
+            <img src="/images/hrumka-logo.png" alt="Хрумка" />
+            <span>Хрумка</span>
+        </a>
+
         @RenderBody()
     </main>
 

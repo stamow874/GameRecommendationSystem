@@ -7,6 +7,8 @@
 
     <title>@ViewData["Title"] - Хрумка</title>
 
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/GameRecommendationSystem.styles.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -15,10 +17,12 @@
 <body class="gf-body">
     <div class="gf-app">
         <aside class="gf-sidebar">
+           
             <a class="gf-logo" asp-controller="Home" asp-action="Index">
-                <span class="gf-logo-icon">Х</span>
+                <img src="/images/hrumka-logo.png" alt="Хрумка" class="gf-logo-image" />
                 <span>Хрумка</span>
             </a>
+
 
             <div class="gf-section-title">МОЯТА БИБЛИОТЕКА</div>
 
@@ -52,9 +56,9 @@
                     <span>Начало</span>
                 </a>
 
-                <a class="gf-nav-link" asp-controller="Games" asp-action="Index">
-                    <span class="gf-nav-icon">✧</span>
-                    <span>Игри</span>
+                <a class="gf-nav-link" asp-controller="Friends" asp-action="Index">
+                    <span class="gf-nav-icon">♟</span>
+                    <span>Приятели</span>
                 </a>
 
                 <a class="gf-nav-link" asp-controller="Genres" asp-action="Index">
@@ -66,58 +70,41 @@
                     <span class="gf-nav-icon">◆</span>
                     <span>Издатели</span>
                 </a>
+
+                
             </nav>
 
             <div class="gf-sidebar-bottom">
-                <div class="gf-steam-card">
-                    <div class="gf-steam-icon">◉</div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    var currentUser = await UserManager.GetUserAsync(User);
+                    var isSteamConnected = !string.IsNullOrWhiteSpace(currentUser?.SteamId);
 
-                    @if (User.Identity?.IsAuthenticated == true)
+                    if (isSteamConnected)
                     {
-                        var currentUser = await UserManager.GetUserAsync(User);
-                        var isSteamConnected = !string.IsNullOrWhiteSpace(currentUser?.SteamId);
-
-                        if (isSteamConnected)
-                        {
-                            <h3>Steam е свързан</h3>
-
-                            <p>
-                                Твоят Steam профил е свързан с Хрумка.
-                                Управлявай библиотеката си и синхронизирай игрите.
-                            </p>
-
-                            <a asp-controller="Steam" asp-action="Index">
-                                Управление на Steam профил
-                            </a>
-                        }
-                        else
-                        {
-                            <h3>Свържи Steam</h3>
-
-                            <p>
-                                Свържи своя акаунт и получи
-                                персонализирани препоръки.
-                            </p>
-
-                            <a asp-controller="Steam" asp-action="Index">
-                                Свържи Steam профил
-                            </a>
-                        }
+                        <a asp-controller="Steam"
+                           asp-action="Index"
+                           style="display:block; width:100%; padding:15px 12px; text-align:center; background:#1b1c2b; border:1px solid #34354a; border-radius:14px; color:#a98aff; font-weight:600; text-decoration:none; transition:0.2s;">
+                            Управление на Steam профил
+                        </a>
                     }
                     else
                     {
-                        <h3>Свържи Steam</h3>
-
-                        <p>
-                            Свържи своя акаунт и получи
-                            персонализирани препоръки.
-                        </p>
-
-                        <a asp-controller="Steam" asp-action="Index">
-                            Свържи Steam профил
+                        <a asp-controller="Steam"
+                           asp-action="Index"
+                           style="display:block; width:100%; padding:15px 12px; text-align:center; background:#1b1c2b; border:1px solid #34354a; border-radius:14px; color:#a98aff; font-weight:600; text-decoration:none; transition:0.2s;">
+                            Свържи Steam профила си
                         </a>
                     }
-                </div>
+                }
+                else
+                {
+                    <a asp-controller="Steam"
+                       asp-action="Index"
+                       style="display:block; width:100%; padding:15px 12px; text-align:center; background:#1b1c2b; border:1px solid #34354a; border-radius:14px; color:#a98aff; font-weight:600; text-decoration:none; transition:0.2s;">
+                        Свържи Steam профила си
+                    </a>
+                }
 
                 <div class="gf-sidebar-footer">
                     ХРУМКА © @DateTime.Now.Year

@@ -28,6 +28,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Publisher> Publishers => Set<Publisher>();
     public DbSet<UserSteamGame> UserSteamGames => Set<UserSteamGame>();
     public DbSet<UserSteamFavorite> UserSteamFavorites => Set<UserSteamFavorite>();
+    public DbSet<FriendRequest> FriendRequests => Set<FriendRequest>();
+    public DbSet<UserFriendship> UserFriendships => Set<UserFriendship>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -184,5 +186,44 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany()
             .HasForeignKey(x => x.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<FriendRequest>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.SenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<FriendRequest>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.ReceiverId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<FriendRequest>()
+            .HasIndex(x => new { x.ReceiverId, x.Status });
+
+        builder.Entity<FriendRequest>()
+            .HasIndex(x => new { x.SenderId, x.Status });
+
+        builder.Entity<UserFriendship>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.User1Id)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<UserFriendship>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.User2Id)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<UserFriendship>()
+            .HasIndex(x => new { x.User1Id, x.User2Id })
+            .IsUnique();
+
+        builder.Entity<UserFriendship>()
+            .ToTable(table => table.HasCheckConstraint(
+                "CK_UserFriendships_DifferentUsers",
+                "[User1Id] <> [User2Id]"));
     }
 }

@@ -133,6 +133,40 @@ namespace GameRecommendationSystem.Data.Migrations
                     b.ToTable("FavoriteGames");
                 });
 
+            modelBuilder.Entity("GameRecommendationSystem.Models.FriendRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("RespondedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReceiverId", "Status");
+
+                    b.HasIndex("SenderId", "Status");
+
+                    b.ToTable("FriendRequests");
+                });
+
             modelBuilder.Entity("GameRecommendationSystem.Models.Game", b =>
                 {
                     b.Property<int>("Id")
@@ -346,6 +380,38 @@ namespace GameRecommendationSystem.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("RecommendationHistories");
+                });
+
+            modelBuilder.Entity("GameRecommendationSystem.Models.UserFriendship", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("User1Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("User2Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("User2Id");
+
+                    b.HasIndex("User1Id", "User2Id")
+                        .IsUnique();
+
+                    b.ToTable("UserFriendships", t =>
+                        {
+                            t.HasCheckConstraint("CK_UserFriendships_DifferentUsers", "[User1Id] <> [User2Id]");
+                        });
                 });
 
             modelBuilder.Entity("GameRecommendationSystem.Models.UserPreference", b =>
@@ -639,6 +705,21 @@ namespace GameRecommendationSystem.Data.Migrations
                     b.Navigation("Game");
                 });
 
+            modelBuilder.Entity("GameRecommendationSystem.Models.FriendRequest", b =>
+                {
+                    b.HasOne("GameRecommendationSystem.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GameRecommendationSystem.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("GameRecommendationSystem.Models.Game", b =>
                 {
                     b.HasOne("GameRecommendationSystem.Models.Publisher", "Publisher")
@@ -719,6 +800,21 @@ namespace GameRecommendationSystem.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("GameRecommendationSystem.Models.UserFriendship", b =>
+                {
+                    b.HasOne("GameRecommendationSystem.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("User1Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GameRecommendationSystem.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("User2Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("GameRecommendationSystem.Models.UserPreference", b =>

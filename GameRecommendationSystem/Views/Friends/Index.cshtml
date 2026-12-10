@@ -1,0 +1,645 @@
+﻿@model GameRecommendationSystem.ViewModels.FriendsIndexViewModel
+
+@{
+    ViewData["Title"] = "Приятели";
+}
+
+<div class="friends-page">
+    <div class="friends-header">
+        <div>
+            <h1>Приятели</h1>
+            <p>Намери нови приятели и управлявай своите приятелства.</p>
+        </div>
+        <div class="friends-header-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+    </div>
+
+    @if (TempData["FriendsMessage"] != null)
+    {
+        <div class="friends-message">
+            @TempData["FriendsMessage"]
+        </div>
+    }
+
+    <section class="friends-search-section">
+        <div class="friends-section-heading">
+            <div>
+                <h2>Намери приятели</h2>
+                <p>Потърси потребители в Хрумка.</p>
+            </div>
+            <i class="bi bi-search"></i>
+        </div>
+
+        <form asp-controller="Friends" asp-action="Index" method="get" class="friends-search-form">
+            <div class="friends-search-input">
+                <i class="bi bi-search"></i>
+                <input type="text"
+                       name="searchTerm"
+                       value="@Model.SearchTerm"
+                       placeholder="Потребителско име или имейл..." />
+            </div>
+            <button type="submit" class="friends-primary-button">
+                Търси
+            </button>
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+        {
+            <div class="friends-results">
+                <h3>Резултати от търсенето</h3>
+
+                @if (Model.SearchResults.Any())
+                {
+                    @foreach (var user in Model.SearchResults)
+                    {
+                        <div class="friends-user-card">
+                            <div class="friends-user-info">
+                                <div class="friends-avatar">
+                                    @user.DisplayName.Substring(0, 1).ToUpper()
+                                </div>
+                                <div>
+                                    <strong>@user.DisplayName</strong>
+                                    <span>@@@user.UserName</span>
+                                    @if (user.SteamConnected)
+                                    {
+                                        <small class="friends-steam-connected">
+                                            <i class="bi bi-steam"></i> Steam свързан
+                                        </small>
+                                    }
+                                </div>
+                            </div>
+
+                            <form asp-controller="Friends"
+                                  asp-action="SendRequest"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="receiverId" value="@user.UserId" />
+                                <button type="submit" class="friends-primary-button">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    Добави
+                                </button>
+                            </form>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="friends-empty">
+                        <i class="bi bi-person-x"></i>
+                        <p>Не са намерени потребители.</p>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <div class="friends-content-grid">
+        <section class="friends-panel">
+            <div class="friends-section-heading">
+                <div>
+                    <h2>Получени покани</h2>
+                    <p>Потребители, които искат да станат твои приятели.</p>
+                </div>
+                <span class="friends-count">@Model.IncomingRequests.Count</span>
+            </div>
+
+            @if (Model.IncomingRequests.Any())
+            {
+                @foreach (var request in Model.IncomingRequests)
+                {
+                    <div class="friends-user-card">
+                        <div class="friends-user-info">
+                            <div class="friends-avatar">
+                                @request.DisplayName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div>
+                                <strong>@request.DisplayName</strong>
+                                <span>@@@request.UserName</span>
+                                <small>Изпратена на @request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                            </div>
+                        </div>
+
+                        <div class="friends-actions">
+                            <form asp-controller="Friends" asp-action="AcceptRequest" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="requestId" value="@request.Id" />
+                                <button type="submit" class="friends-accept-button" title="Приеми">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </form>
+
+                            <form asp-controller="Friends" asp-action="RejectRequest" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="requestId" value="@request.Id" />
+                                <button type="submit" class="friends-reject-button" title="Откажи">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="friends-empty">
+                    <i class="bi bi-envelope-open"></i>
+                    <p>Нямаш получени покани.</p>
+                </div>
+            }
+        </section>
+
+        <section class="friends-panel">
+            <div class="friends-section-heading">
+                <div>
+                    <h2>Изпратени покани</h2>
+                    <p>Покани, които все още очакват отговор.</p>
+                </div>
+                <span class="friends-count">@Model.OutgoingRequests.Count</span>
+            </div>
+
+            @if (Model.OutgoingRequests.Any())
+            {
+                @foreach (var request in Model.OutgoingRequests)
+                {
+                    <div class="friends-user-card">
+                        <div class="friends-user-info">
+                            <div class="friends-avatar">
+                                @request.DisplayName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div>
+                                <strong>@request.DisplayName</strong>
+                                <span>@@@request.UserName</span>
+                                <small>Чака отговор</small>
+                            </div>
+                        </div>
+
+                        <form asp-controller="Friends" asp-action="CancelRequest" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="requestId" value="@request.Id" />
+                            <button type="submit" class="friends-cancel-button">
+                                Отмени
+                            </button>
+                        </form>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="friends-empty">
+                    <i class="bi bi-send"></i>
+                    <p>Нямаш изпратени покани.</p>
+                </div>
+            }
+        </section>
+    </div>
+
+    <section class="friends-panel friends-list-panel">
+        <div class="friends-section-heading">
+            <div>
+                <h2>Моите приятели</h2>
+                <p>Всички потребители, с които си свързан в Хрумка.</p>
+            </div>
+            <span class="friends-count">@Model.Friends.Count</span>
+        </div>
+
+        @if (Model.Friends.Any())
+        {
+            <div class="friends-list">
+                @foreach (var friend in Model.Friends)
+                {
+                    <div class="friends-user-card">
+                        <div class="friends-user-info">
+                            <div class="friends-avatar">
+                                @friend.DisplayName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div>
+                                <strong>@friend.DisplayName</strong>
+                                <span>@@@friend.UserName</span>
+                                @if (friend.SteamConnected)
+                                {
+                                    <small class="friends-steam-connected">
+                                        <i class="bi bi-steam"></i> Steam свързан
+                                    </small>
+                                }
+                                else
+                                {
+                                    <small class="friends-steam-disconnected">
+                                        <i class="bi bi-steam"></i> Steam не е свързан
+                                    </small>
+                                }
+                            </div>
+                        </div>
+
+                        <form asp-controller="Friends" asp-action="RemoveFriend" method="post"
+                              onsubmit="return confirm('Сигурен ли си, че искаш да премахнеш този приятел?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="friendId" value="@friend.UserId" />
+                            <button type="submit" class="friends-remove-button">
+                                <i class="bi bi-person-dash"></i>
+                                Премахни
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="friends-empty friends-empty-large">
+                <i class="bi bi-people"></i>
+                <h3>Все още нямаш приятели</h3>
+                <p>Използвай търсачката, за да намериш други потребители на Хрумка.</p>
+            </div>
+        }
+    </section>
+</div>
+
+<style>
+    .friends-page {
+        color: #f2f1f8;
+        padding: 28px;
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .friends-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .friends-header h1 {
+            font-size: 30px;
+            font-weight: 750;
+            margin: 0 0 8px;
+        }
+
+        .friends-header p,
+        .friends-section-heading p {
+            color: #9695a8;
+            margin: 0;
+            font-size: 14px;
+        }
+
+    .friends-header-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+        background: rgba(128, 80, 237, 0.15);
+        color: #a987ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .friends-message {
+        background: rgba(128, 80, 237, 0.13);
+        border: 1px solid rgba(128, 80, 237, 0.35);
+        color: #c9b5ff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+    }
+
+    .friends-search-section,
+    .friends-panel {
+        background: #191a28;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        border-radius: 17px;
+        padding: 24px;
+        margin-bottom: 22px;
+    }
+
+    .friends-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        gap: 15px;
+    }
+
+        .friends-section-heading h2 {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .friends-section-heading > i {
+            color: #a987ff;
+            font-size: 22px;
+        }
+
+    .friends-search-form {
+        display: flex;
+        gap: 12px;
+    }
+
+    .friends-search-input {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #10111b;
+        border: 1px solid #303044;
+        border-radius: 11px;
+        padding: 0 15px;
+        min-width: 0;
+    }
+
+        .friends-search-input i {
+            color: #85849a;
+        }
+
+        .friends-search-input input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            padding: 14px 0;
+            font-size: 14px;
+        }
+
+            .friends-search-input input::placeholder {
+                color: #77768a;
+            }
+
+    .friends-primary-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        border-radius: 10px;
+        background: #8050ed;
+        color: #fff;
+        padding: 12px 19px;
+        font-weight: 650;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.2s;
+        white-space: nowrap;
+    }
+
+        .friends-primary-button:hover {
+            background: #956cff;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    .friends-results {
+        margin-top: 25px;
+    }
+
+        .friends-results h3 {
+            font-size: 15px;
+            font-weight: 650;
+            margin-bottom: 12px;
+        }
+
+    .friends-content-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .friends-count {
+        min-width: 30px;
+        height: 30px;
+        padding: 0 9px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(128, 80, 237, 0.16);
+        color: #b99cff;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .friends-user-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    }
+
+        .friends-user-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+    .friends-user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .friends-avatar {
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #8050ed, #5531a8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+    .friends-user-info > div:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .friends-user-info strong {
+        color: #f4f2fb;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .friends-user-info span {
+        color: #9998ad;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .friends-user-info small {
+        color: #85849a;
+        font-size: 11px;
+    }
+
+    .friends-steam-connected {
+        color: #79cba0 !important;
+    }
+
+    .friends-steam-disconnected {
+        color: #9998ad !important;
+    }
+
+    .friends-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+        .friends-actions form {
+            margin: 0;
+        }
+
+    .friends-accept-button,
+    .friends-reject-button {
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 9px;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .friends-accept-button {
+        background: rgba(48, 177, 112, 0.18);
+        color: #6ed6a0;
+    }
+
+        .friends-accept-button:hover {
+            background: #269b63;
+            color: white;
+        }
+
+    .friends-reject-button {
+        background: rgba(232, 75, 91, 0.15);
+        color: #ff8290;
+    }
+
+        .friends-reject-button:hover {
+            background: #d94355;
+            color: white;
+        }
+
+    .friends-cancel-button,
+    .friends-remove-button {
+        border: 1px solid rgba(232, 75, 91, 0.25);
+        background: rgba(232, 75, 91, 0.09);
+        color: #ff8995;
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        white-space: nowrap;
+    }
+
+        .friends-cancel-button:hover,
+        .friends-remove-button:hover {
+            background: #d94355;
+            border-color: #d94355;
+            color: white;
+        }
+
+    .friends-empty {
+        padding: 28px 12px;
+        text-align: center;
+        color: #85849a;
+    }
+
+        .friends-empty i {
+            display: block;
+            font-size: 27px;
+            color: #6f668d;
+            margin-bottom: 10px;
+        }
+
+        .friends-empty p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+    .friends-empty-large {
+        padding: 42px 15px;
+    }
+
+        .friends-empty-large h3 {
+            font-size: 16px;
+            color: #e8e5f1;
+            margin-bottom: 8px;
+        }
+
+        .friends-empty-large p {
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+    .friends-list-panel {
+        margin-top: 22px;
+    }
+
+    .friends-remove-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    @@media (max-width: 900px) {
+        .friends-content-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .friends-page {
+            padding: 16px;
+        }
+
+        .friends-header h1 {
+            font-size: 25px;
+        }
+
+        .friends-search-section,
+        .friends-panel {
+            padding: 17px;
+        }
+
+        .friends-search-form {
+            flex-direction: column;
+        }
+
+        .friends-primary-button {
+            width: 100%;
+        }
+
+        .friends-user-card {
+            align-items: flex-start;
+        }
+
+        .friends-user-info {
+            gap: 9px;
+        }
+
+        .friends-remove-button {
+            font-size: 0;
+            width: 36px;
+            height: 36px;
+            justify-content: center;
+            padding: 0;
+        }
+
+            .friends-remove-button i {
+                font-size: 15px;
+            }
+    }
+</style>

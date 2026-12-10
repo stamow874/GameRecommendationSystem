@@ -34,6 +34,7 @@
                     </div>
                 </div>
 
+                
                 <div class="steam-details">
                     <div class="steam-detail">
                         <span>Steam ID</span>
@@ -42,8 +43,29 @@
 
                     <div class="steam-detail">
                         <span>Дата на свързване</span>
-                        <strong>@(Model.SteamConnectedAt?.ToString("dd.MM.yyyy HH:mm") ?? "Няма информация")</strong>
+                        <strong>
+                            @(Model.SteamConnectedAt.HasValue
+                                ? TimeZoneInfo.ConvertTimeFromUtc(
+                                    DateTime.SpecifyKind(Model.SteamConnectedAt.Value, DateTimeKind.Utc),
+                                    TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time")
+                                  ).ToString("dd.MM.yyyy HH:mm")
+                                : "Няма информация")
+                        </strong>
                     </div>
+
+                    <div class="steam-detail">
+                        <span>Последна синхронизация</span>
+                        <strong>
+                            @(Model.SteamLastSyncedAt.HasValue
+                                ? TimeZoneInfo.ConvertTimeFromUtc(
+                                    DateTime.SpecifyKind(Model.SteamLastSyncedAt.Value, DateTimeKind.Utc),
+                                    TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time")
+                                  ).ToString("dd.MM.yyyy HH:mm")
+                                : "Все още няма синхронизация")
+                        </strong>
+                    </div>
+                </div>
+
 
                     <div class="steam-detail">
                         <span>Последна синхронизация</span>
@@ -73,7 +95,7 @@
                         </button>
                     </form>
                 </div>
-            </div>
+            
         }
         else
         {

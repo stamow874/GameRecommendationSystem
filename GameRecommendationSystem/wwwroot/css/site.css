@@ -1,9 +1,5 @@
 
-/* =========================================
-   GAMEFINDER - COMPLETE DESIGN
-========================================= */
 
-/* GLOBAL */
 
 html,
 body {
@@ -25,7 +21,7 @@ body {
         box-sizing: border-box;
     }
 
-/* MAIN APP */
+
 
 .gf-app {
     display: flex !important;
@@ -35,9 +31,7 @@ body {
     min-height: 100vh;
 }
 
-/* =========================================
-   SIDEBAR
-========================================= */
+
 
 .gf-sidebar {
     display: flex !important;
@@ -70,21 +64,18 @@ body {
         color: #c4aaff !important;
     }
 
-.gf-logo-icon {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
+
+.gf-logo-image {
+    display: block;
     flex-shrink: 0;
     width: 43px;
     height: 43px;
+    object-fit: contain;
     border-radius: 12px;
-    background: #8050ed;
-    color: white;
-    font-size: 25px;
-    font-weight: 800;
 }
 
-/* SECTION TITLES */
+
+
 
 .gf-section-title {
     margin: 0 0 15px 7px;
@@ -94,7 +85,7 @@ body {
     letter-spacing: 1.5px;
 }
 
-/* MAIN BUTTONS */
+
 
 .gf-main-buttons {
     display: flex !important;
@@ -144,7 +135,7 @@ body {
     font-size: 22px;
 }
 
-/* DIVIDER */
+
 
 .gf-divider {
     width: 100%;
@@ -154,7 +145,7 @@ body {
     background: #303143;
 }
 
-/* NAVIGATION */
+
 
 .gf-navigation {
     display: flex !important;
@@ -195,66 +186,63 @@ body {
     font-size: 20px;
 }
 
-/* STEAM CARD */
+
+
 
 .gf-sidebar-bottom {
     width: 100%;
     margin-top: auto;
-    padding-top: 30px;
+    padding-top: 15px;
 }
 
 .gf-steam-card {
     width: 100%;
-    padding: 20px 15px;
-    background: #1c1d2d;
-    border: 1px solid #34354a;
-    border-radius: 14px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     text-align: center;
 }
 
-.gf-steam-icon {
-    margin-bottom: 9px;
-    color: #a78bfa;
-    font-size: 34px;
-}
+    .gf-steam-icon,
+    .gf-steam-card h3,
+    .gf-steam-card p {
+        display: none !important;
+    }
 
-.gf-steam-card h3 {
-    margin: 0 0 9px;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-}
+    .gf-steam-card a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 8px;
+        border: 1px solid rgba(128, 80, 237, 0.4);
+        border-radius: 10px;
+        background: rgba(128, 80, 237, 0.12);
+        color: #b99aff !important;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+    }
 
-.gf-steam-card p {
-    margin: 0 0 15px;
-    color: #a5a6b9;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.gf-steam-card button {
-    width: 100%;
-    padding: 10px;
-    border: 0;
-    border-radius: 9px;
-    background: #8050ed;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
-    opacity: 0.8;
-}
+        .gf-steam-card a:hover {
+            background: #8050ed;
+            border-color: #8050ed;
+            color: #ffffff !important;
+        }
 
 .gf-sidebar-footer {
-    margin-top: 20px;
+    margin-top: 15px;
     text-align: center;
     color: #73758b;
     font-size: 9px;
     letter-spacing: 1px;
 }
 
-/* =========================================
-   MAIN CONTENT AREA
-========================================= */
+
 
 .gf-main {
     display: flex !important;
@@ -265,7 +253,7 @@ body {
     background: #0d0e16;
 }
 
-/* TOPBAR */
+
 
 .gf-topbar {
     display: flex !important;
@@ -281,7 +269,7 @@ body {
     border-bottom: 1px solid #292a3b;
 }
 
-/* SEARCH */
+
 
 .gf-search {
     display: flex !important;
@@ -338,7 +326,7 @@ body {
         background: #966cf5;
     }
 
-/* ACCOUNT */
+
 
 .gf-account {
     flex-shrink: 0;
@@ -354,7 +342,7 @@ body {
             color: #ffffff !important;
         }
 
-/* PAGE CONTENT */
+
 
 .gf-content {
     flex: 1 1 auto;
@@ -364,7 +352,7 @@ body {
     background: #0d0e16;
 }
 
-/* FOOTER */
+
 
 .gf-footer {
     flex-shrink: 0;
@@ -374,9 +362,7 @@ body {
     font-size: 12px;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+
 
 @media (max-width: 900px) {
 
@@ -439,7 +425,7 @@ body {
         padding: 15px;
     }
 
-    /* PROFILE PAGE */
+    
 
     .profile-page {
         width: 100%;
@@ -605,7 +591,7 @@ body {
             color: #ffffff;
         }
 
-    /* PROFILE DELETE */
+    
 
     .profile-delete-avatar {
         background: linear-gradient(135deg, #dc2626, #991b1b);
@@ -1966,5 +1952,34 @@ body {
         .gf-profile-logout-button:active {
             transform: translateY(0) !important;
         }
+    .gf-sidebar {
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: sticky;
+        top: 0;
+    }
 
+        .gf-sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .gf-sidebar::-webkit-scrollbar-thumb {
+            background: #45405c;
+            border-radius: 10px;
+        }
+
+        .gf-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+    @media (max-width: 600px) {
+        .gf-sidebar {
+            height: auto;
+            min-height: auto;
+            position: relative;
+            overflow: visible;
+        }
+    }
 }
