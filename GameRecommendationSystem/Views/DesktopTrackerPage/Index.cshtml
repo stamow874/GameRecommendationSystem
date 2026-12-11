@@ -1,0 +1,304 @@
+﻿@{
+    ViewData["Title"] = "Desktop Tracker";
+}
+@Html.AntiForgeryToken()
+<div class="tracker-page">
+    <div class="tracker-card">
+        <div class="tracker-icon">🎮</div>
+
+        <h1>Desktop Tracker</h1>
+
+        <p class="tracker-description">
+            Свържи Desktop Tracker с профила си в Хрумка, за да се записват автоматично игровите ти сесии.
+        </p>
+
+        <div class="tracker-info">
+            <div class="tracker-info-item">
+                <span class="tracker-info-icon">🔒</span>
+                <div>
+                    <strong>Защитена връзка</strong>
+                    <p>Не е необходимо да въвеждаш паролата си в Desktop Tracker.</p>
+                </div>
+            </div>
+
+            <div class="tracker-info-item">
+                <span class="tracker-info-icon">⏱️</span>
+                <div>
+                    <strong>Еднократен код</strong>
+                    <p>Кодът е валиден 5 минути и може да бъде използван само веднъж.</p>
+                </div>
+            </div>
+
+            <div class="tracker-info-item">
+                <span class="tracker-info-icon">📊</span>
+                <div>
+                    <strong>Автоматично отчитане</strong>
+                    <p>Игровите сесии ще се свързват с твоя профил в Хрумка.</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="generate-code-button" class="tracker-button">
+            Генерирай код за свързване
+        </button>
+
+        <div id="tracker-code-container" class="tracker-code-container" hidden>
+            <span class="tracker-code-label">ТВОЯТ КОД ЗА СВЪРЗВАНЕ</span>
+            <div id="tracker-code" class="tracker-code"></div>
+            <p id="tracker-expiration" class="tracker-expiration"></p>
+            <button type="button" id="copy-code-button" class="tracker-copy-button">
+                Копирай кода
+            </button>
+        </div>
+
+        <div id="tracker-message" class="tracker-message" hidden></div>
+    </div>
+</div>
+
+<style>
+    .tracker-page {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 55px 20px;
+    }
+
+    .tracker-card {
+        width: 100%;
+        max-width: 650px;
+        padding: 38px;
+        background: #191a28;
+        border: 1px solid rgba(128, 80, 237, 0.25);
+        border-radius: 22px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    .tracker-icon {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        border-radius: 20px;
+        background: rgba(128, 80, 237, 0.15);
+        font-size: 35px;
+    }
+
+    .tracker-card h1 {
+        color: #ffffff;
+        font-size: 29px;
+        font-weight: 750;
+        margin-bottom: 12px;
+    }
+
+    .tracker-description {
+        color: #a7a8ba;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 490px;
+        margin: 0 auto 30px;
+    }
+
+    .tracker-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        text-align: left;
+        margin-bottom: 30px;
+    }
+
+    .tracker-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 17px;
+        border-radius: 13px;
+        background: #202132;
+    }
+
+    .tracker-info-icon {
+        font-size: 23px;
+    }
+
+    .tracker-info-item strong {
+        display: block;
+        color: #ffffff;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .tracker-info-item p {
+        color: #a7a8ba;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .tracker-button,
+    .tracker-copy-button {
+        border: none;
+        border-radius: 11px;
+        background: #8050ed;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .tracker-button {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+
+    .tracker-button:hover,
+    .tracker-copy-button:hover {
+        background: #936cf3;
+        transform: translateY(-1px);
+    }
+
+    .tracker-button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+    }
+
+    .tracker-code-container {
+        margin-top: 25px;
+        padding: 24px;
+        border: 1px solid rgba(128, 80, 237, 0.35);
+        border-radius: 15px;
+        background: #202132;
+    }
+
+    .tracker-code-label {
+        display: block;
+        color: #a7a8ba;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .tracker-code {
+        color: #ffffff;
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: 9px;
+        margin: 14px 0;
+    }
+
+    .tracker-expiration {
+        color: #a7a8ba;
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .tracker-copy-button {
+        padding: 11px 22px;
+        font-size: 13px;
+    }
+
+    .tracker-message {
+        margin-top: 18px;
+        padding: 13px;
+        border-radius: 10px;
+        color: #ffb4b4;
+        background: rgba(220, 60, 60, 0.12);
+        font-size: 13px;
+    }
+
+    @@media (max-width: 600px) {
+        .tracker-page {
+            padding: 25px 12px;
+        }
+
+        .tracker-card {
+            padding: 25px 18px;
+        }
+
+        .tracker-code {
+            font-size: 30px;
+            letter-spacing: 6px;
+        }
+    }
+</style>
+
+<script>
+    const generateButton = document.getElementById("generate-code-button");
+    const codeContainer = document.getElementById("tracker-code-container");
+    const codeElement = document.getElementById("tracker-code");
+    const expirationElement = document.getElementById("tracker-expiration");
+    const messageElement = document.getElementById("tracker-message");
+    const copyButton = document.getElementById("copy-code-button");
+
+    generateButton.addEventListener("click", async function () {
+        generateButton.disabled = true;
+        generateButton.textContent = "Генериране...";
+        messageElement.hidden = true;
+        codeContainer.hidden = true;
+
+        try {
+            const antiForgeryToken = document.querySelector(
+                'input[name="__RequestVerificationToken"]'
+            ).value;
+
+            const response = await fetch("/api/desktop-tracker/pairing-code", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "RequestVerificationToken": antiForgeryToken
+                }
+            });
+
+            const responseText = await response.text();
+
+            let data = {};
+
+            try {
+                data = JSON.parse(responseText);
+            } catch {
+                data = {};
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message ||
+                    data.title ||
+                    "Грешка при заявката. HTTP статус: " + response.status
+                );
+            }
+            codeElement.textContent = data.code;
+
+            const expirationDate = new Date(data.expiresAt);
+
+            expirationElement.textContent =
+                "Кодът е валиден до " +
+                expirationDate.toLocaleTimeString("bg-BG", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            codeContainer.hidden = false;
+        } catch (error) {
+            messageElement.textContent = error.message;
+            messageElement.hidden = false;
+        } finally {
+            generateButton.disabled = false;
+            generateButton.textContent = "Генерирай нов код";
+        }
+    });
+
+    copyButton.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(codeElement.textContent);
+            copyButton.textContent = "Кодът е копиран";
+        } catch {
+            messageElement.textContent = "Копирането не беше успешно. Можеш да маркираш и копираш кода ръчно.";
+            messageElement.hidden = false;
+        }
+    });
+</script>

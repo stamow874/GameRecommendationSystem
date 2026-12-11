@@ -30,7 +30,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<UserSteamFavorite> UserSteamFavorites => Set<UserSteamFavorite>();
     public DbSet<FriendRequest> FriendRequests => Set<FriendRequest>();
     public DbSet<UserFriendship> UserFriendships => Set<UserFriendship>();
-
+    public DbSet<UserGameSession> UserGameSessions => Set<UserGameSession>();
+    public DbSet<DesktopTrackerDevice> DesktopTrackerDevices => Set<DesktopTrackerDevice>();
+    public DbSet<DesktopTrackerPairingCode> DesktopTrackerPairingCodes => Set<DesktopTrackerPairingCode>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -225,5 +227,42 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .ToTable(table => table.HasCheckConstraint(
                 "CK_UserFriendships_DifferentUsers",
                 "[User1Id] <> [User2Id]"));
+        builder.Entity<UserGameSession>()
+        .HasIndex(x => x.TrackerSessionId)
+        .IsUnique();
+
+        builder.Entity<UserGameSession>()
+            .HasIndex(x => new { x.UserId, x.StartedAt });
+
+        builder.Entity<UserGameSession>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<DesktopTrackerDevice>()
+    .HasIndex(x => x.TokenHash)
+    .IsUnique();
+
+        builder.Entity<DesktopTrackerDevice>()
+            .HasIndex(x => x.UserId);
+
+        builder.Entity<DesktopTrackerDevice>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<DesktopTrackerPairingCode>()
+    .HasIndex(x => x.CodeHash)
+    .IsUnique();
+
+        builder.Entity<DesktopTrackerPairingCode>()
+            .HasIndex(x => new { x.UserId, x.ExpiresAt });
+
+        builder.Entity<DesktopTrackerPairingCode>()
+            .HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

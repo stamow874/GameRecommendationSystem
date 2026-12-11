@@ -1,5 +1,8 @@
 ﻿
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 
 namespace Hrumka.DesktopTracker;
 
@@ -9,21 +12,34 @@ public sealed class GameProcessDetector
     {
         var detectedProcesses = new List<DetectedProcess>();
 
-        foreach (var process in Process.GetProcesses())
+        Process[] processes;
+
+        try
+        {
+            processes = Process.GetProcesses();
+        }
+        catch
+        {
+            return detectedProcesses;
+        }
+
+        foreach (var process in processes)
         {
             using (process)
             {
                 try
                 {
-                    var processName = process.ProcessName;
                     var processId = process.Id;
+                    var processName = process.ProcessName;
                     var windowTitle = string.Empty;
                     var executablePath = string.Empty;
                     var hasMainWindow = false;
 
                     try
                     {
-                        windowTitle = process.MainWindowTitle;
+                        process.Refresh();
+
+                        windowTitle = process.MainWindowTitle ?? string.Empty;
                         hasMainWindow = process.MainWindowHandle != IntPtr.Zero;
                     }
                     catch
@@ -33,6 +49,11 @@ public sealed class GameProcessDetector
                     try
                     {
                         executablePath = process.MainModule?.FileName ?? string.Empty;
+
+                        if (!string.IsNullOrWhiteSpace(executablePath))
+                        {
+                            executablePath = Path.GetFullPath(executablePath);
+                        }
                     }
                     catch
                     {
